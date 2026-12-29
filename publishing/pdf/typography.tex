@@ -91,6 +91,12 @@
 
 \AddToHook{cmd/chapter/before}{\setcounter{footnote}{0}}
 
+% KOMA-Script 3.49.3 sets no link target for \chapter*, so the bookmark and
+% contents entry of an unnumbered chapter lead to whatever target came before.
+% Versions that do set one are unaffected by this second target.
+\newcommand*{\LongformStarredChapterTarget}[1]{\MakeLinkTarget[chapter]{}}
+\AddtoDoHook{heading/branch/star/chapter}{\LongformStarredChapterTarget}
+
 \setkomafont{chapterentry}{%
   \normalfont\fontsize{15.25pt}{19.3pt}\selectfont}
 \setkomafont{chapterentrypagenumber}{%
