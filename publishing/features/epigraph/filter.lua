@@ -1,4 +1,4 @@
-local stringify = require("pandoc.utils").stringify
+local stringify = pandoc.utils.stringify
 
 local function bool_attr(div, name, fallback)
   local value = div.attributes[name]

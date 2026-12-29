@@ -1,5 +1,5 @@
-local stringify = require("pandoc.utils").stringify
-local pandoc_type = require("pandoc.utils").type
+local stringify = pandoc.utils.stringify
+local pandoc_type = pandoc.utils.type
 
 local function metadata_map(value, name)
   if value == nil or pandoc_type(value) ~= "table" then
