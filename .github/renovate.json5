@@ -1,0 +1,51 @@
+// Renovate proposes newer versions of what CI pins, in one pull request a month that a person merges.
+// Not followed: the EB Garamond archive in ci.yml, because Renovate can raise its commit but not the
+// checksum that belongs to it. Change those two together, by hand.
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended"],
+  timezone: "Europe/Amsterdam",
+  // The whole first day of the month, because Renovate visits a repository only a few times a day.
+  schedule: ["* * 1 * *"],
+  updateNotScheduled: false,
+  automerge: false,
+  minimumReleaseAge: "3 days",
+  // Majors too, or they would get a pull request of their own.
+  separateMajorMinor: false,
+  customManagers: [
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^\\.github/workflows/ci\\.yml$/"],
+      matchStrings: ["quarto-actions/setup@[^\\n]+\\s+with:\\s+version: (?<currentValue>\\S+)"],
+      depNameTemplate: "quarto-dev/quarto-cli",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^v(?<version>\\S+)$",
+    },
+    {
+      // This datasource also reads the checksum of the same file in the new release. It finds the
+      // release by its exact tag, so ci.yml holds the tag, with its v.
+      customType: "regex",
+      managerFilePatterns: ["/^\\.github/workflows/ci\\.yml$/"],
+      matchStrings: [
+        "tag=(?<currentValue>\\S+)\\s+version=[^\\n]+\\s+archive=\"\\$RUNNER_TEMP/qpdf-[^\\n]+\\s+expected=(?<currentDigest>[a-f0-9]{64})",
+      ],
+      depNameTemplate: "qpdf/qpdf",
+      datasourceTemplate: "github-release-attachments",
+    },
+  ],
+  packageRules: [
+    {
+      matchPackageNames: ["*"],
+      groupName: "monthly updates",
+    },
+    {
+      // Only veraPDF uses Java, and a long-term release is enough. Renovate would propose every release.
+      matchPackageNames: ["java-jdk"],
+      enabled: false,
+    },
+    {
+      matchPackageNames: ["quarto-dev/quarto-cli"],
+      prBodyNotes: ["Quarto: README.md names the supported series. Change it when the minor version changes."],
+    },
+  ],
+}

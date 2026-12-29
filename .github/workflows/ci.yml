@@ -88,11 +88,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version=12.3.2
+          tag=v12.3.2
+          version="${tag#v}"
           archive="$RUNNER_TEMP/qpdf-$version-bin-linux-x86_64.zip"
           expected=44f2c53bf784c0143128d80d2b9946e9793962c5bb403b75c0024cb4d8e346b9
           curl --fail --location --silent --show-error \
-            "https://github.com/qpdf/qpdf/releases/download/v$version/qpdf-$version-bin-linux-x86_64.zip" \
+            "https://github.com/qpdf/qpdf/releases/download/$tag/qpdf-$version-bin-linux-x86_64.zip" \
             --output "$archive"
           actual="$(openssl dgst -sha256 "$archive" | awk '{print $NF}')"
           if [ "$actual" != "$expected" ]; then
