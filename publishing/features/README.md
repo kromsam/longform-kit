@@ -39,6 +39,8 @@ activatable features, and must document that status in their own README.
   preparation and stabilization policy.
 - `docx-toc`: an opt-in LibreOffice/UNO refresh of cached DOCX table-of-contents
   entries and page numbers.
+- `one-page-docx`: an alternative short-document Word reference and metadata
+  filter; use separately from the book-oriented combination below.
 
 ## Academic Title Page And Epigraph
 
@@ -60,9 +62,9 @@ format:
       - publishing/features/academic-title-page/title.tex
 ```
 
-## All Supported Optional Features
+## Combined Book Features
 
-Copy this complete snippet to activate every bundled feature in the canonical
+Copy this complete snippet to activate the compatible book features in the canonical
 combined order. The TOC step remains a no-op unless
 `LONGFORM_REFRESH_DOCX_TOC=1`; DOCX font embedding remains off unless
 `LONGFORM_EMBED_DOCX_FONTS=1`.

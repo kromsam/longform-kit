@@ -70,6 +70,8 @@ or other properties that affect archival validation. Inspect the one-up and
 two-up PDFs and run a strict build with `LONGFORM_VALIDATE_PDF=1` before
 distribution when PDF/A conformance matters.
 
+For a short abstract or handout, follow [Create a one-page document](one-page-documents.md).
+
 ## Change PDF Typography
 
 Read `style/typography.md` before changing the implementation. The default

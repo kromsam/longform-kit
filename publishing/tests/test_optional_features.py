@@ -670,8 +670,13 @@ def test_failure_behaviour() -> None:
                 fail(f"{script.name} damaged a corrupt source package")
 
 
+def test_one_page_docx() -> None:
+    run([sys.executable, str(ROOT / "publishing/tests/test_one_page_docx.py")], cwd=ROOT)
+
+
 TESTS = {
     "contract": test_contract,
+    "one-page-docx": test_one_page_docx,
     "academic-title-page": test_academic_title_page,
     "epigraph": test_epigraph,
     "combined": test_combined,
